@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ChevronRight, Share2, Play, SlidersHorizontal, RotateCcw } from "lucide-react";
+import { ChevronRight, Share2, Play, SlidersHorizontal } from "lucide-react";
 import { group } from "../data/muscles";
 import { fromPlan } from "../lib/custom";
 import { useSession } from "../data/session";
 import type { Choices } from "../data/types";
 import { useApp } from "../state";
-import { Dialog, Plate, Seg } from "../ui/bits";
+import { Dialog, Plate, Seg, Sheet } from "../ui/bits";
 import "./plan.css";
 
 /** 0 = Thứ 2 … 6 = Chủ nhật */
@@ -33,8 +33,12 @@ export default function PlanScreen() {
     else toast("Link không đúng, đang hiện lịch mặc định", "warn");
   }, [ready, loc.search, nav, applyQuery, toast, profile?.plan]);
 
-  function startCustom() {
-    setCustom(fromPlan(plan));
+  const [startSheet, setStartSheet] = useState(false);
+  const [leaveCustom, setLeaveCustom] = useState(false);
+
+  function startCustom(blank: boolean) {
+    setCustom(blank ? [null, null, null, null, null, null, null] : fromPlan(plan));
+    setStartSheet(false);
     nav("/chinh-lich");
   }
 
@@ -58,17 +62,22 @@ export default function PlanScreen() {
         <h1>Tuần này tập gì?</h1>
       </header>
 
+      <Seg label="Cách lập lịch" value={custom ? "custom" : "suggest"}
+        onChange={(v) => (v === "custom" ? (custom ? null : setStartSheet(true)) : custom ? setLeaveCustom(true) : null)}
+        options={[{ v: "suggest", l: "Lịch gợi ý" }, { v: "custom", l: "Tự tạo lịch" }]} />
+
       {custom ? (
-      <section className="card stack" aria-label="Lịch tự chỉnh">
-        <p style={{ fontWeight: 600 }}>Bạn đang dùng lịch tự chỉnh.</p>
+      <section className="card stack" aria-label="Lịch tự tạo">
+        <p style={{ fontWeight: 600 }}>Lịch do bạn tự tạo: chọn ngày tập, rồi bấm vào từng ngày để chọn nhóm cơ và bài.</p>
+        <Link to="/chinh-lich" className="btn block"><SlidersHorizontal size={18} /> Chọn ngày và bài tập</Link>
         <Q label="Mục tiêu? (đổi số set × rep)">
           <Seg label="Mục tiêu" value={choices.goal} onChange={(v) => setChoices({ ...choices, goal: v })}
             options={[{ v: "muscle", l: "Tăng cơ" }, { v: "tone", l: "Săn chắc · giảm mỡ" }]} />
         </Q>
-        <Link to="/chinh-lich" className="btn block"><SlidersHorizontal size={18} /> Chỉnh lịch</Link>
-        <button type="button" className="btn ghost block" onClick={() => { setCustom(null); toast("Đã dùng lại lịch gợi ý"); }}>
-          <RotateCcw size={18} /> Dùng lại lịch gợi ý
-        </button>
+        <Q label="Tập ở đâu? (lọc bài gợi ý)">
+          <Seg label="Dụng cụ" value={choices.equip} onChange={(v) => setChoices({ ...choices, equip: v })}
+            options={[{ v: "gym", l: "Phòng gym" }, { v: "dumbbell", l: "Tạ đơn" }, { v: "body", l: "Ở nhà" }]} />
+        </Q>
       </section>
       ) : (
       <section className="card stack" aria-label="Chọn lịch">
@@ -88,11 +97,32 @@ export default function PlanScreen() {
           <Seg label="Dụng cụ" value={choices.equip} onChange={(v) => set("equip", v)}
             options={[{ v: "gym", l: "Phòng gym" }, { v: "dumbbell", l: "Tạ đơn" }, { v: "body", l: "Ở nhà" }]} />
         </Q>
-        <button type="button" className="btn ghost block" onClick={startCustom}>
-          <SlidersHorizontal size={18} /> Tự chỉnh lịch này
+        <button type="button" className="btn ghost block" onClick={() => startCustom(false)}>
+          <SlidersHorizontal size={18} /> Sửa lịch này theo ý mình
         </button>
-        <p className="muted tiny" style={{ textAlign: "center", marginTop: -4 }}>Tự chọn ngày tập, nhóm cơ và bài — vẫn có gợi ý sẵn.</p>
       </section>
+      )}
+
+      {startSheet && (
+        <Sheet title="Tự tạo lịch" onClose={() => setStartSheet(false)}>
+          <p className="muted">Bạn muốn bắt đầu từ đâu?</p>
+          <button type="button" className="ex" style={{ gridTemplateColumns: "minmax(0,1fr) auto", padding: 16 }} onClick={() => startCustom(true)}>
+            <span className="stack" style={{ gap: 2 }}><b>Từ trang trắng</b><span className="muted small">Tự chọn từng ngày tập, nhóm cơ và bài.</span></span>
+            <ChevronRight size={20} className="muted" />
+          </button>
+          <button type="button" className="ex" style={{ gridTemplateColumns: "minmax(0,1fr) auto", padding: 16 }} onClick={() => startCustom(false)}>
+            <span className="stack" style={{ gap: 2 }}><b>Từ lịch gợi ý hiện tại</b><span className="muted small">Chép “{plan.template.name}” rồi sửa theo ý mình.</span></span>
+            <ChevronRight size={20} className="muted" />
+          </button>
+        </Sheet>
+      )}
+
+      {leaveCustom && (
+        <Dialog title="Quay lại lịch gợi ý?">
+          <p className="muted small">Lịch bạn tự tạo sẽ bị thay bằng lịch gợi ý theo 4 câu hỏi.</p>
+          <button type="button" className="btn block" onClick={() => { setCustom(null); setLeaveCustom(false); toast("Đã dùng lịch gợi ý"); }}>Dùng lịch gợi ý</button>
+          <button type="button" className="btn ghost block" onClick={() => setLeaveCustom(false)}>Giữ lịch của tôi</button>
+        </Dialog>
       )}
 
       <section className="stack" aria-label="Lịch tuần">

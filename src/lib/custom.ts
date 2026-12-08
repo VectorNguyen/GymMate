@@ -35,7 +35,7 @@ export function toPlan(week: CustomWeek, choices: Choices): Plan {
   });
   return {
     choices,
-    template: { id: "custom", name: "Lịch của tôi", why: "Lịch bạn tự chỉnh — bấm “Chỉnh lịch” để đổi ngày, nhóm cơ hoặc bài.", week: [] },
+    template: { id: "custom", name: "Lịch của tôi", why: "Lịch bạn tự tạo — bấm “Chọn ngày và bài tập” để đổi ngày, nhóm cơ hoặc bài.", week: [] },
     days,
   };
 }
