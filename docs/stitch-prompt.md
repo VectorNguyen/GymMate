@@ -84,12 +84,12 @@ Also show states: offline banner "Chưa có mạng — chưa lưu được" with
 ## Prompt 6 — Bảng xếp hạng
 
 ```text
-Screen "Xếp hạng" (leaderboard): heading "Bảng xếp hạng", muted "Mức tạ cao nhất · số liệu tự ghi, máy mỗi phòng khác nhau".
+Screen "Xếp hạng" (leaderboard): heading "Bảng xếp hạng", muted "Xếp theo số kg cao nhất · số liệu tự ghi, máy mỗi phòng khác nhau".
 Exercise selector: horizontal chips with EN name + VN small: Chest Press / Đẩy ngực máy · Shoulder Press / Đẩy vai máy · Leg Press / Đạp đùi máy · Romanian Deadlift · Lat Pulldown / Kéo xô máy · Barbell Curl / Cuốn tạ đòn.
 Segmented tabs: "Mọi thời điểm" · "Tháng này".
-TOP 5 ONLY. A podium for ranks 1–2–3: rank 1 in the center, tallest and largest (gold accent #E0A800 with crown), rank 2 on the left (silver #A7ADB4), rank 3 on the right (bronze #B87333). Each podium spot: round avatar with the nickname's initial, nickname, big "80 kg" in Barlow Condensed, small "× 8 rep", date.
-Below the podium: rows for rank 4 and 5 (rank number, initial avatar, nickname, "57,5 kg × 10").
-Pinned bottom row highlighted: "Hạng của bạn: #12 · 45 kg × 8".
+TOP 5 ONLY. A podium for ranks 1–2–3: rank 1 in the center, tallest and largest (gold accent #E0A800 with crown), rank 2 on the left (silver #A7ADB4), rank 3 on the right (bronze #B87333). Each podium spot: round avatar with the nickname's initial, nickname, big "80 kg" in Barlow Condensed. No reps, no dates — only rank, initial avatar, nickname and kg.
+Below the podium: rows for rank 4 and 5 (rank number, initial avatar, nickname, "57,5 kg").
+Pinned bottom row highlighted: "Hạng của bạn: #12 · 45 kg".
 Also show: empty state "Chưa ai ghi bài này — bạn là người đầu tiên?" with button "Ghi tạ ngay"; loading skeleton podium.
 ```
 

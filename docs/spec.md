@@ -1,6 +1,6 @@
 # Spec — GymMate
 
-Phiên bản 1.1 (Phase 1 — đã duyệt, bổ sung giao diện bảng xếp hạng) · 2026-12-08 · Chủ dự án: Vector
+Phiên bản 1.2 (Phase 1 — đã duyệt, bổ sung giao diện bảng xếp hạng) · 2026-12-08 · Chủ dự án: Vector
 
 > Bản nháp v0 trên `main` chỉ là tham khảo bố cục và dữ liệu bài tập. Spec này thay thế mọi mô tả trong v0.
 
@@ -27,7 +27,7 @@ Thêm động lực tập: ghi tạ và xem mức tạ cao nhất của mọi ng
 | 1–2 | Dữ liệu lưu ở đâu | **Cloud** — nhật ký và bảng xếp hạng đều lưu online (không dùng localStorage làm nơi lưu chính) |
 | 3 | Ai xem kết quả của ai | **Công khai** cho cả web |
 | 4 | Đăng nhập | **Google**, chỉ khi bắt đầu ghi tạ; xem không cần đăng nhập |
-| 5 | Xếp hạng theo | **Mức tạ (kg) cao nhất từng ghi**, hiển thị kèm số rep |
+| 5 | Xếp hạng theo | **Chỉ số kg cao nhất từng ghi** — không tính, không hiện số rep |
 | 6 | Bài trên bảng | 6 bài: Chest Press (máy), Shoulder Press (máy), Leg Press (máy), Romanian Deadlift (tổng kg), Lat Pulldown (máy), Barbell Curl (tạ đòn, tổng kg) |
 | 7 | Nam / nữ | **Một bảng chung**, không hỏi giới tính |
 | — | Tên bài | **Tiếng Anh ở trên, tiếng Việt chú thích nhỏ ở dưới**, mọi nơi hiện tên bài |
@@ -67,15 +67,15 @@ Thêm động lực tập: ghi tạ và xem mức tạ cao nhất của mọi ng
 2. **Tự tạo lịch** → trả lời 4 câu → lịch 7 ngày hiện ngay → đổi bài không hợp → "Gửi lịch này".
 3. **Ghi tạ lần đầu** → bấm "Tập hôm nay" → yêu cầu đăng nhập Google → đặt biệt danh (gợi ý sẵn) → quay lại đúng buổi tập → nhập kg × rep, tích set → đồng hồ nghỉ chạy.
 4. **Lên bảng** → set nặng nhất của 6 bài tự cập nhật bảng xếp hạng (nếu đang bật hiện trên bảng).
-5. **Xem bảng** → chọn bài → tab Mọi thời điểm / Tháng này → thấy hạng, biệt danh, kg × rep, ngày.
+5. **Xem bảng** → chọn bài → tab Mọi thời điểm / Tháng này → thấy hạng, biệt danh, số kg.
 
 ## 6. Quy tắc nghiệp vụ
 
 - **Lịch gợi ý** (giữ từ v0): 2 buổi → toàn thân A/B; 3 → toàn thân; 4 → trên–dưới ×2; 5 → trên–dưới–đẩy–kéo–chân; 6 → đẩy–kéo–chân ×2 (lịch của Vector). "Ở nhà" + 5–6 buổi dùng lịch ở nhà riêng. Chủ nhật nghỉ.
   Ưu tiên thêm/bớt ô bài theo nhóm. Tăng cơ: 3–4 × 8–12, nghỉ 90s; săn chắc: 3 × 12–15, nghỉ 60s + cardio cuối buổi. Bài nhiều khớp xếp trước.
-- **PR của một người cho một bài** = set có kg lớn nhất; hoà kg thì lấy set nhiều rep hơn; vẫn hoà thì lấy ngày sớm hơn.
-- **Xếp hạng**: kg giảm dần → rep giảm dần → ngày đạt sớm hơn đứng trên. Mỗi người tối đa một dòng mỗi bài.
-- **Hiển thị**: chỉ hiện top 5 mỗi bài. Thành viên đăng nhập mà ngoài top 5 thì có thêm một dòng "Hạng của bạn: #12 — 45kg × 8" ở cuối (đề xuất của Claude). Khi có kết quả mới làm đổi hạng, các dòng trượt sang vị trí mới (tắt khi người dùng chọn giảm chuyển động).
+- **PR của một người cho một bài** = số kg lớn nhất từng ghi ở bài đó; ngày đạt = lần đầu tiên ghi được mức kg đó.
+- **Xếp hạng**: kg giảm dần; bằng kg thì ai đạt trước đứng trên. Mỗi người tối đa một dòng mỗi bài. Mỗi dòng chỉ hiện: hạng, ảnh chữ cái đầu của biệt danh, biệt danh, số kg.
+- **Hiển thị**: chỉ hiện top 5 mỗi bài. Thành viên đăng nhập mà ngoài top 5 thì có thêm một dòng "Hạng của bạn: #12 — 45 kg" ở cuối (đề xuất của Claude). Khi có kết quả mới làm đổi hạng, các dòng trượt sang vị trí mới (tắt khi người dùng chọn giảm chuyển động).
 - **Tháng này**: chỉ tính set có ngày tập trong tháng hiện tại (giờ Asia/Ho_Chi_Minh).
 - **Sửa/xoá set** → PR và bảng tính lại ngay.
 - **Tắt hiện trên bảng** → mọi dòng của người đó biến mất khỏi bảng (dữ liệu vẫn giữ).
@@ -106,6 +106,7 @@ Thêm động lực tập: ghi tạ và xem mức tạ cao nhất của mọi ng
 - Mobile-first (iPhone 390×844, không tràn ngang ở 360px), tiếng Việt cho giao diện.
 - Ảnh minh hoạ: free-exercise-db (Unlicense), đặt trong repo; video: link tìm YouTube.
 - Nội dung bài tập do AI tổng hợp → Vector đọc duyệt trước khi công bố.
+- Supabase đã hết slot project miễn phí → không dùng. Hướng đề xuất: Firebase (Firestore + Google Auth) trên tài khoản Firebase sẵn có của Vector; chốt ở Phase 3.
 - Công cụ, backend và nơi deploy chốt ở Phase 3.
 
 ## 10. Tiêu chí nghiệm thu
@@ -129,7 +130,7 @@ Thêm động lực tập: ghi tạ và xem mức tạ cao nhất của mọi ng
 | AC-15 | Mở lại một bài đã tập → thấy kg × rep lần trước và gợi ý tăng tạ / thêm rep |
 | AC-16 | Nhật ký: xem lịch sử theo ngày, sửa và xoá được từng set |
 | AC-17 | Set nặng nhất của 6 bài tự lên bảng; sửa/xoá set → bảng tính lại |
-| AC-18 | Bảng xếp hạng: chọn bài, tab Mọi thời điểm / Tháng này; xếp kg → rep → ngày; mỗi người một dòng mỗi bài; chỉ hiện top 5 — hạng 1–3 trên bục vinh danh (hạng 1 lớn nhất), hạng 4–5 dạng dòng |
+| AC-18 | Bảng xếp hạng: chọn bài, tab Mọi thời điểm / Tháng này; xếp theo kg (bằng kg → ai đạt trước), không hiện rep; mỗi người một dòng mỗi bài; chỉ hiện top 5 — hạng 1–3 trên bục vinh danh (hạng 1 lớn nhất), hạng 4–5 dạng dòng |
 | AC-26 | Thành viên ngoài top 5 thấy thêm dòng "Hạng của bạn"; kết quả mới vượt người khác → thứ tự cập nhật và người bị vượt tụt xuống |
 | AC-19 | Tắt "Hiện tôi trên bảng" → biến mất khỏi mọi bảng; bật lại → hiện lại |
 | AC-20 | Khách xem được bảng xếp hạng mà không cần đăng nhập |
