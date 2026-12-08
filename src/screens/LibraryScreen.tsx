@@ -1,13 +1,16 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
+import { SearchX } from "lucide-react";
 import { EXERCISES } from "../data/exercises";
 import { GROUPS, REGIONS, region } from "../data/muscles";
 import type { Equip, GroupId, RegionId } from "../data/types";
 import { fitsEquip } from "../lib/plan";
-import { EQUIP_LABEL, ExRow, Plate, fold } from "../ui/bits";
+import { fold } from "../lib/format";
+import { EQUIP_LABEL, Empty, ExRow, Plate, SkeletonRows } from "../ui/bits";
 
 export default function LibraryScreen() {
   const [sp, setSp] = useSearchParams();
+  const ui = sp.get("s");
   const r = sp.get("r") as RegionId | null;
   const g = (sp.get("g") as GroupId | null) ?? (r ? region(r).group : null);
   const e = (sp.get("e") as Equip | null) ?? "gym";
@@ -15,7 +18,10 @@ export default function LibraryScreen() {
 
   const upd = (patch: Record<string, string | null>) => {
     const n = new URLSearchParams(sp);
-    for (const [k, v] of Object.entries(patch)) (v ? n.set(k, v) : n.delete(k));
+    for (const [k, v] of Object.entries(patch)) {
+      if (v) n.set(k, v);
+      else n.delete(k);
+    }
     setSp(n, { replace: true });
   };
 
@@ -25,24 +31,22 @@ export default function LibraryScreen() {
       if (!fitsEquip(x, e)) return false;
       if (r && x.region !== r) return false;
       if (g && region(x.region).group !== g) return false;
-      if (fq) {
-        const hay = fold([x.vi, x.en, ...(x.aka ?? []), region(x.region).name].join(" "));
-        return fq.split(/\s+/).every((w) => hay.includes(w));
-      }
-      return true;
+      if (!fq) return true;
+      const hay = fold([x.vi, x.en, ...(x.aka ?? []), region(x.region).name].join(" "));
+      return fq.split(/\s+/).every((w) => hay.includes(w));
     });
   }, [q, r, g, e]);
 
-  const regions = REGIONS.filter((x) => !g || x.group === g).filter((x) => list.some((ex) => ex.region === x.id));
+  const regions = REGIONS.filter((x) => (!g || x.group === g) && list.some((ex) => ex.region === x.id));
 
   return (
     <main className="page">
       <header className="stack" style={{ gap: 6 }}>
         <h1>Thư viện bài tập</h1>
-        <p className="muted">{EXERCISES.length} bài, chia theo nhóm cơ và từng vùng nhỏ.</p>
+        <p className="muted small">{EXERCISES.length} bài, chia theo nhóm cơ và từng vùng nhỏ</p>
       </header>
 
-      <input className="search" type="search" placeholder="Tìm: kéo xô, hip thrust, mông…" value={q}
+      <input className="input" type="search" placeholder="Tìm: kéo xô, hip thrust, mông…" value={q}
         onChange={(ev) => upd({ q: ev.target.value || null })} aria-label="Tìm bài tập" />
 
       <div className="stack" style={{ gap: 10 }}>
@@ -71,24 +75,26 @@ export default function LibraryScreen() {
         </div>
       </div>
 
-      {list.length === 0 && (
-        <div className="card stack">
-          <b>Không có bài nào khớp.</b>
-          <p className="muted small">Thử bỏ bớt bộ lọc, hoặc chọn “Có máy (tất cả)”.</p>
-        </div>
+      {ui === "loading" ? (
+        <SkeletonRows n={5} />
+      ) : list.length === 0 || ui === "empty" ? (
+        <Empty icon={<SearchX size={28} />} title="Không có bài nào khớp">
+          <p className="muted small">Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</p>
+          <button type="button" className="btn ghost sm" onClick={() => setSp(new URLSearchParams(), { replace: true })}>Xoá bộ lọc</button>
+        </Empty>
+      ) : (
+        regions.map((rg) => (
+          <section key={rg.id} className="stack" aria-label={rg.name}>
+            <div className="stack" style={{ gap: 2 }}>
+              <h2 className="row"><Plate g={rg.group} lg /> {rg.name}</h2>
+              <p className="muted small">{rg.hint}</p>
+            </div>
+            {list.filter((x) => x.region === rg.id).map((x) => (
+              <ExRow key={x.id} ex={x} to={`/bai/${x.id}`} meta={EQUIP_LABEL[x.equip]} />
+            ))}
+          </section>
+        ))
       )}
-
-      {regions.map((rg) => (
-        <section key={rg.id} className="stack" aria-label={rg.name}>
-          <div className="stack" style={{ gap: 2 }}>
-            <h2 className="row" style={{ gap: 10 }}><Plate g={rg.group} lg /> {rg.name}</h2>
-            <p className="muted small">{rg.hint}</p>
-          </div>
-          {list.filter((x) => x.region === rg.id).map((x) => (
-            <ExRow key={x.id} ex={x} to={`/bai/${x.id}`} sub={`${x.en} · ${EQUIP_LABEL[x.equip]}`} />
-          ))}
-        </section>
-      ))}
     </main>
   );
 }

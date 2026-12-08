@@ -1,0 +1,19 @@
+.podium { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; align-items: end; }
+.spot { --m: var(--silver); position: relative; display: grid; justify-items: center; gap: 6px; padding: 14px 6px 12px; border-radius: var(--r);
+  background: color-mix(in srgb, var(--m) 14%, var(--bg)); border: 2px solid var(--m); text-align: center; transition: transform .3s ease; }
+.spot.s1 { --m: var(--gold); min-height: 210px; padding-top: 22px; }
+.spot.s2 { --m: var(--silver); min-height: 178px; }
+.spot.s3 { --m: var(--bronze); min-height: 158px; }
+.skel.spot { border: 0; }
+.crown { position: absolute; top: -12px; color: var(--gold); background: var(--bg); border-radius: 50%; padding: 2px; width: 26px; height: 26px; }
+.medal { font-size: 15px; background: var(--m); color: #141414; padding: 1px 10px; border-radius: 999px; }
+.sname { font-weight: 600; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+.skg { font-size: 26px; line-height: 1; }
+.s1 .skg { font-size: 32px; }
+.skg small { font-size: 15px; }
+.ranks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rankrow { display: grid; grid-template-columns: 34px 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--r); background: var(--surface); }
+.rankrow.me { grid-template-columns: 44px minmax(0, 1fr) auto; background: var(--ink); color: var(--on-ink); }
+.rnum { font-size: 20px; text-align: center; }
+.rname { font-weight: 600; }
+.rkg { font-size: 22px; white-space: nowrap; }

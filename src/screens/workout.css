@@ -1,20 +1,20 @@
-.wcard { background: var(--surface); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; }
+.wcard { background: var(--surface); border-radius: var(--r); padding: 14px; display: grid; gap: 10px; }
 .whead { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; text-decoration: none; }
 .whead img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; background: #fff; }
-.whead span { display: grid; }
-.whead b { font-weight: 600; line-height: 1.3; }
-.hint { font-weight: 600; color: var(--g-shoulders); }
-.sets { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) 52px; gap: 8px; align-items: center; }
-.sets.c3 { grid-template-columns: 34px minmax(0, 1fr) 52px; }
+.hint { font-weight: 600; font-size: 14px; color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--bg)); padding: 8px 10px; border-radius: 10px; }
+.sets { display: grid; grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr) 52px; gap: 8px; align-items: center; }
+.sets.c3 { grid-template-columns: 30px minmax(0, 1fr) 52px; }
 .setn { font-family: var(--head); font-weight: 700; font-size: 22px; text-align: center; }
 .tick { width: 52px; height: 48px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); display: grid; place-items: center; color: var(--muted); }
-.tick.on { background: var(--g-shoulders); border-color: var(--g-shoulders); color: #fff; }
-.num:disabled { opacity: .7; }
+.tick.on { background: var(--ok); border-color: var(--ok); color: #fff; }
+.tick.fail { background: var(--danger); border-color: var(--danger); color: #fff; }
+.tick:disabled { opacity: .4; }
+.num-in:disabled { opacity: .75; }
 .resttimer {
   position: fixed; left: 12px; right: 12px; bottom: calc(var(--tabbar) + 10px); z-index: 30; overflow: hidden;
   display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px;
-  background: var(--ink); color: var(--bg); max-width: 696px; margin: 0 auto;
+  background: var(--ink); color: var(--on-ink); max-width: 696px; margin: 0 auto;
 }
-.resttimer .btn.soft { background: color-mix(in srgb, var(--bg) 18%, transparent); color: var(--bg); }
+.resttimer .btn.soft { background: color-mix(in srgb, var(--on-ink) 18%, transparent); color: var(--on-ink); }
 .restt { flex: 1; font-family: var(--head); font-weight: 700; font-size: 28px; font-variant-numeric: tabular-nums; }
 .restbar { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--g-cardio); transition: width .25s linear; }
