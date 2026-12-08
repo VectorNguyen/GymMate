@@ -11,11 +11,10 @@ Bấm vào từng ngày → nhóm cơ → bài tập → cách tập đúng, l�
 - **Gửi lịch bằng một đường link** — bạn bè mở ra thấy đúng lịch đó, kể cả bài đã đổi.
 - **Đổi bài** khi máy bận hoặc không có dụng cụ: chỉ gợi ý bài cùng vùng cơ.
 - **Thư viện ~77 bài**, chia theo nhóm cơ và vùng nhỏ (ngực trên/giữa/dưới, xô/lưng giữa/lưng dưới, vai trước/giữa/sau…), tìm bằng tên Việt, Anh hoặc tên lóng.
-- **Tập hôm nay**: nhập kg × rep, tích từng set, đồng hồ nghỉ tự chạy, gợi ý tăng tạ từ lần trước.
-- **Bản đồ cơ thể**: bấm vào cơ để xem bài; cơ đã tập trong 7 ngày được tô màu.
-- **Kiến thức nền** và từ điển thuật ngữ phòng gym.
-- **Không cần đăng nhập**: nhật ký nằm trong trình duyệt của từng người; có sao lưu / khôi phục bằng mã hoặc file.
-- **Cài như app** (Thêm vào Màn hình chính) và dùng được khi mất mạng.
+- **Tự chỉnh lịch**: tự chọn ngày tập, nhóm cơ và bài, vẫn có gợi ý sẵn.
+- **Tập hôm nay**: nhập kg × rep, tích từng set (lưu lên cloud), đồng hồ nghỉ tự chạy, gợi ý tăng tạ từ lần trước.
+- **Bảng xếp hạng công khai** 6 bài theo số kg cao nhất: top 5 trên bục vinh danh, tab Mọi thời điểm / Tháng này.
+- **Đăng nhập Google** khi bắt đầu ghi tạ; xem lịch, bài tập và bảng xếp hạng không cần đăng nhập. Biệt danh tự đặt, sửa/xoá set, xoá tài khoản.
 
 ## Quy trình
 
@@ -24,7 +23,8 @@ Làm theo Spec-Driven Development: `docs/spec.md` (vì sao, mục tiêu, tiêu c
 ```bash
 npm install
 npm run dev        # chạy thử
-npm test           # kiểm tra bộ sinh lịch, ghi tạ, dữ liệu bài tập
+npm test           # bộ sinh lịch, tự chỉnh lịch, xếp hạng, dữ liệu bài tập
+npm run test:emulator  # luật bảo mật + luồng thật trên bộ giả lập Firebase (cần Java)
 npm run build
 ```
 

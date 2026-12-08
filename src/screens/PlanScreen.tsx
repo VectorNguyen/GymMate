@@ -2,45 +2,36 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ChevronRight, Share2, Play, SlidersHorizontal, RotateCcw } from "lucide-react";
 import { group } from "../data/muscles";
-import { decode } from "../lib/plan";
-import { decodeWeek, fromPlan } from "../lib/custom";
+import { fromPlan } from "../lib/custom";
+import { useSession } from "../data/session";
 import type { Choices } from "../data/types";
 import { useApp } from "../state";
 import { Dialog, Plate, Seg } from "../ui/bits";
-import { useUiState } from "../preview/fixtures";
 import "./plan.css";
 
 /** 0 = Thứ 2 … 6 = Chủ nhật */
 export const todayIndex = () => (new Date().getDay() + 6) % 7;
 
 export default function PlanScreen() {
-  const { plan, choices, setPlan, custom, setCustom, setChoices, shareUrl, toast } = useApp();
-  const ui = useUiState(["shared", "link-error", "confirm"] as const);
+  const { plan, choices, setPlan, custom, setCustom, setChoices, shareUrl, applyQuery, toast } = useApp();
+  const { profile, ready } = useSession();
   const loc = useLocation();
   const nav = useNavigate();
-  const [confirm, setConfirm] = useState(ui === "confirm");
+  const [pending, setPending] = useState<string | null>(null);
 
-  // Xem trước trạng thái (Phase 2)
+  // Mở link chia sẻ: #/?d=4&f=lower… (AC-05). Đã có lịch trong tài khoản thì hỏi trước (AC-24).
   useEffect(() => {
-    if (ui === "shared") toast("Đã mở lịch được chia sẻ");
-    if (ui === "link-error") toast("Link không đúng, đang hiện lịch mặc định", "warn");
-  }, [ui, toast]);
-
-  // Mở link chia sẻ: #/?d=4&f=lower…
-  useEffect(() => {
-    const q = new URLSearchParams(loc.search);
-    if (!q.has("d")) return;
-    const w = q.get("w");
-    q.delete("w");
-    const got = decode(q.toString());
-    const week = w ? decodeWeek(w) : null;
-    if (got && (!w || week)) {
-      setPlan(got.choices, got.swaps);
-      setCustom(week);
-      toast("Đã mở lịch được chia sẻ");
-    } else toast("Link không đúng, đang hiện lịch mặc định", "warn");
+    if (!ready) return;
+    const raw = loc.search.slice(1);
+    if (!new URLSearchParams(raw).has("d")) return;
     nav("/", { replace: true });
-  }, [loc.search, nav, setPlan, setCustom, toast]);
+    if (profile?.plan && profile.plan !== raw) {
+      setPending(raw);
+      return;
+    }
+    if (applyQuery(raw)) toast("Đã mở lịch được chia sẻ");
+    else toast("Link không đúng, đang hiện lịch mặc định", "warn");
+  }, [ready, loc.search, nav, applyQuery, toast, profile?.plan]);
 
   function startCustom() {
     setCustom(fromPlan(plan));
@@ -149,11 +140,15 @@ export default function PlanScreen() {
         <button type="button" className="btn ghost block" onClick={share}><Share2 size={18} /> Gửi lịch này</button>
       </section>
 
-      {confirm && (
+      {pending && (
         <Dialog title="Dùng lịch này thay lịch của bạn?">
-          <p className="muted small">Lịch tập hiện tại của bạn sẽ được thay bằng lịch được chia sẻ ({plan.template.name}).</p>
-          <button type="button" className="btn block" onClick={() => setConfirm(false)}>Dùng lịch này</button>
-          <button type="button" className="btn ghost block" onClick={() => setConfirm(false)}>Giữ lịch của tôi</button>
+          <p className="muted small">Lịch tập đang lưu trong tài khoản của bạn sẽ được thay bằng lịch được chia sẻ.</p>
+          <button type="button" className="btn block" onClick={() => {
+            if (applyQuery(pending)) toast("Đã dùng lịch được chia sẻ");
+            else toast("Link không đúng, giữ lịch của bạn", "warn");
+            setPending(null);
+          }}>Dùng lịch này</button>
+          <button type="button" className="btn ghost block" onClick={() => setPending(null)}>Giữ lịch của tôi</button>
         </Dialog>
       )}
     </main>

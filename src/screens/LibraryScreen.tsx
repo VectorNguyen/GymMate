@@ -6,11 +6,10 @@ import { GROUPS, REGIONS, region } from "../data/muscles";
 import type { Equip, GroupId, RegionId } from "../data/types";
 import { fitsEquip } from "../lib/plan";
 import { fold } from "../lib/format";
-import { EQUIP_LABEL, Empty, ExRow, Plate, SkeletonRows } from "../ui/bits";
+import { EQUIP_LABEL, Empty, ExRow, Plate } from "../ui/bits";
 
 export default function LibraryScreen() {
   const [sp, setSp] = useSearchParams();
-  const ui = sp.get("s");
   const r = sp.get("r") as RegionId | null;
   const g = (sp.get("g") as GroupId | null) ?? (r ? region(r).group : null);
   const e = (sp.get("e") as Equip | null) ?? "gym";
@@ -75,9 +74,7 @@ export default function LibraryScreen() {
         </div>
       </div>
 
-      {ui === "loading" ? (
-        <SkeletonRows n={5} />
-      ) : list.length === 0 || ui === "empty" ? (
+      {list.length === 0 ? (
         <Empty icon={<SearchX size={28} />} title="Không có bài nào khớp">
           <p className="muted small">Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.</p>
           <button type="button" className="btn ghost sm" onClick={() => setSp(new URLSearchParams(), { replace: true })}>Xoá bộ lọc</button>

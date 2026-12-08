@@ -9,21 +9,25 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "test:emulator": "firebase emulators:exec --only auth,firestore --project demo-gymmate 'vitest run -c vitest.emulator.config.ts'"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/be-vietnam-pro": "^5.3.1",
+    "firebase": "^13.4.0",
     "lucide-react": "^1.89.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "firebase-tools": "^15.38.1",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
