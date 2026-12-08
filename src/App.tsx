@@ -10,7 +10,8 @@ import WorkoutScreen from "./screens/WorkoutScreen";
 import LeaderboardScreen from "./screens/LeaderboardScreen";
 import JournalScreen from "./screens/JournalScreen";
 import NicknameScreen from "./screens/NicknameScreen";
-import GalleryScreen from "./screens/GalleryScreen";
+import PlanSync from "./screens/PlanSync";
+import { SessionProvider } from "./data/session";
 import CustomWeekScreen from "./screens/CustomWeekScreen";
 import CustomDayScreen from "./screens/CustomDayScreen";
 
@@ -32,8 +33,10 @@ const TABS = [
 export default function App() {
   return (
     <HashRouter>
+      <SessionProvider>
       <AppState>
         <ScrollTop />
+        <PlanSync />
         <Routes>
           <Route path="/" element={<PlanScreen />} />
           <Route path="/ngay/:i" element={<DayScreen />} />
@@ -45,7 +48,6 @@ export default function App() {
           <Route path="/biet-danh" element={<NicknameScreen />} />
           <Route path="/chinh-lich" element={<CustomWeekScreen />} />
           <Route path="/chinh-lich/:i" element={<CustomDayScreen />} />
-          <Route path="/ui" element={<GalleryScreen />} />
           <Route path="*" element={<PlanScreen />} />
         </Routes>
         <nav className="tabbar" aria-label="Chuyển trang">
@@ -56,6 +58,7 @@ export default function App() {
           ))}
         </nav>
       </AppState>
+      </SessionProvider>
     </HashRouter>
   );
 }

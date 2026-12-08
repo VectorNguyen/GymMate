@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// GymMate — luật bảo mật Firestore.
+// Spec AC-21: không ai đọc hoặc sửa được set của người khác.
+// Bảng xếp hạng (board) ai cũng đọc được; chỉ chủ dòng được ghi dòng của mình.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function onlyKeys(keys) { return request.resource.data.keys().hasOnly(keys); }
+    function validNick(n) { return n is string && n.size() >= 2 && n.size() <= 24; }
+    function validKg(k) { return (k is int || k is float) && k >= 0 && k <= 500; }
+    function validDate(d) { return d is string && d.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$'); }
+    function boardExercise(e) {
+      return e in ['machine-press', 'machine-ohp', 'leg-press', 'rdl', 'lat-pulldown', 'bb-curl'];
+    }
+
+    // Hồ sơ: chỉ chủ tài khoản đọc/ghi.
+    match /users/{uid} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && onlyKeys(['nickname', 'showOnBoard', 'plan', 'updatedAt'])
+        && validNick(request.resource.data.nickname)
+        && request.resource.data.showOnBoard is bool
+        && (!('plan' in request.resource.data) || (request.resource.data.plan is string && request.resource.data.plan.size() <= 4000));
+
+      // Set tạ: chỉ chủ tài khoản.
+      match /sets/{setId} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid)
+          && onlyKeys(['exId', 'date', 'month', 'kg', 'reps', 'updatedAt'])
+          && request.resource.data.exId is string && request.resource.data.exId.size() <= 40
+          && validDate(request.resource.data.date)
+          && request.resource.data.month == request.resource.data.date[0:7]
+          && validKg(request.resource.data.kg)
+          && request.resource.data.reps is int && request.resource.data.reps >= 1 && request.resource.data.reps <= 100;
+      }
+    }
+
+    // Biệt danh không trùng: id = biệt danh viết thường.
+    match /nicknames/{lower} {
+      allow read: if true;
+      allow create: if signedIn()
+        && onlyKeys(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && lower.size() >= 2 && lower.size() <= 24
+        && lower == lower.lower();
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Bảng xếp hạng: id = "{period}_{exId}_{uid}", period = "all" hoặc "YYYY-MM".
+    match /board/{id} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && onlyKeys(['uid', 'nickname', 'exId', 'period', 'kg', 'achievedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && id == request.resource.data.period + '_' + request.resource.data.exId + '_' + request.auth.uid
+        && boardExercise(request.resource.data.exId)
+        && (request.resource.data.period == 'all' || request.resource.data.period.matches('^20[0-9]{2}-[01][0-9]$'))
+        && validNick(request.resource.data.nickname)
+        && validKg(request.resource.data.kg)
+        && validDate(request.resource.data.achievedAt);
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}

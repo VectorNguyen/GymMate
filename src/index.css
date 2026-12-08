@@ -131,3 +131,5 @@ input.num-in { text-align: center; font-size: 18px; font-variant-numeric: tabula
 .toast { position: fixed; left: 50%; bottom: calc(var(--tabbar) + 16px); transform: translateX(-50%); z-index: 50; background: var(--ink); color: var(--on-ink); padding: 12px 18px; border-radius: 12px; font-weight: 500; width: max-content; max-width: calc(100vw - 32px); display: flex; gap: 8px; align-items: center; }
 .toast.ok::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); flex: none; }
 .toast.warn::before { content: "!"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); color: #141414; font-weight: 800; font-size: 12px; flex: none; }
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spot.mine,.rankrow.mine{outline:3px solid var(--ink);outline-offset:2px}

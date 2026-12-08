@@ -5,14 +5,12 @@ import { group, region, regionGroup } from "../data/muscles";
 import { alternatives, type PlanItem } from "../lib/plan";
 import { useApp } from "../state";
 import { Back, EQUIP_LABEL, ExName, ExRow, LEVEL_LABEL, Plate, Sheet, imgUrl } from "../ui/bits";
-import { useUiState } from "../preview/fixtures";
 
 export default function DayScreen() {
   const { i } = useParams();
   const { plan, choices, swaps, setPlan, custom, setCustom, toast } = useApp();
-  const ui = useUiState(["swap"] as const);
   const day = plan.days[Number(i)];
-  const [swapFor, setSwapFor] = useState<PlanItem | null>(() => (ui === "swap" ? day?.items[0] ?? null : null));
+  const [swapFor, setSwapFor] = useState<PlanItem | null>(null);
   if (!day || !day.name) return <Navigate to="/" replace />;
 
   const ids = day.items.map((it) => it.ex.id);

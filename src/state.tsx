@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { buildPlan, DEFAULT_CHOICES, encode, type Plan, type Swaps } from "./lib/plan";
-import { encodeWeek, toPlan, type CustomWeek } from "./lib/custom";
+import { buildPlan, decode, DEFAULT_CHOICES, encode, type Plan, type Swaps } from "./lib/plan";
+import { decodeWeek, encodeWeek, toPlan, type CustomWeek } from "./lib/custom";
 import type { Choices } from "./data/types";
 
 /**
@@ -16,6 +16,10 @@ interface Ctx {
   setCustom: (w: CustomWeek | null) => void;
   setChoices: (c: Choices) => void;
   shareUrl: string;
+  /** chuỗi mô tả lịch hiện tại (dùng cho link và lưu tài khoản) */
+  planQuery: string;
+  /** áp lịch từ chuỗi; trả false nếu chuỗi hỏng */
+  applyQuery: (q: string) => boolean;
   toast: (msg: string, tone?: "ok" | "warn") => void;
 }
 
@@ -38,9 +42,22 @@ export function AppState({ children }: { children: ReactNode }) {
   }, []);
   const q = encode(choices, custom ? {} : swaps) + (custom ? `&w=${encodeURIComponent(encodeWeek(custom))}` : "");
   const shareUrl = `${location.origin}${location.pathname}#/?${q}`;
+  const applyQuery = useCallback((raw: string) => {
+    const sp = new URLSearchParams(raw);
+    const w = sp.get("w");
+    sp.delete("w");
+    sp.delete("s");
+    const got = decode(sp.toString());
+    const week = w ? decodeWeek(w) : null;
+    if (!got || (w && !week)) return false;
+    setChoicesRaw(got.choices);
+    setSwaps(got.swaps);
+    setCustom(week);
+    return true;
+  }, []);
 
   return (
-    <C.Provider value={{ plan, choices, swaps, custom, setPlan, setCustom, setChoices: setChoicesRaw, shareUrl, toast }}>
+    <C.Provider value={{ plan, choices, swaps, custom, setPlan, setCustom, setChoices: setChoicesRaw, shareUrl, planQuery: q, applyQuery, toast }}>
       {children}
       {msg && <div className={`toast ${msg.tone}`} role="status">{msg.text}</div>}
     </C.Provider>

@@ -1,17 +1,47 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { AlertCircle } from "lucide-react";
+import { useSession } from "../data/session";
 import { Sheet } from "../ui/bits";
 
-/** Phase 2: chỉ giao diện. Phase 5 nối Google Sign-In thật. */
-export default function LoginSheet({ onClose }: { onClose?: () => void }) {
+/**
+ * Sheet đăng nhập Google (AC-09). Đăng nhập xong: chưa có biệt danh → màn đặt biệt danh,
+ * có rồi → ở lại màn hiện tại.
+ */
+export default function LoginSheet({ onClose, next }: { onClose: () => void; next: string }) {
+  const { signIn, configured } = useSession();
   const nav = useNavigate();
-  const close = onClose ?? (() => nav(-1));
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  async function go() {
+    setBusy(true);
+    setErr(null);
+    try {
+      const { profile } = await signIn();
+      if (!profile) nav(`/biet-danh?next=${encodeURIComponent(next)}`);
+      else onClose();
+    } catch (e) {
+      const code = (e as { code?: string }).code ?? "";
+      if (code.includes("popup-closed") || code.includes("cancelled")) onClose();
+      else setErr("Đăng nhập chưa được. Thử lại, hoặc mở web bằng Safari/Chrome thay vì trình duyệt trong Zalo/Messenger.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
-    <Sheet title="Đăng nhập để ghi tạ" onClose={close}>
+    <Sheet title="Đăng nhập để ghi tạ" onClose={onClose}>
       <p className="muted">Nhật ký lưu trên tài khoản, đổi máy vẫn còn. Xem lịch và bảng xếp hạng không cần đăng nhập.</p>
-      <button type="button" className="btn ghost block" onClick={() => nav("/biet-danh")}>
-        <GoogleG /> Tiếp tục với Google
-      </button>
-      <button type="button" className="btn text block" onClick={close}>Để sau</button>
+      {!configured ? (
+        <p className="banner soft"><AlertCircle size={16} /> Web chưa nối máy chủ — chưa đăng nhập được.</p>
+      ) : (
+        <button type="button" className="btn ghost block" onClick={go} disabled={busy}>
+          <GoogleG /> {busy ? "Đang mở Google…" : "Tiếp tục với Google"}
+        </button>
+      )}
+      {err && <p className="err" role="alert"><AlertCircle size={16} /> {err}</p>}
+      <button type="button" className="btn text block" onClick={onClose}>Để sau</button>
     </Sheet>
   );
 }
