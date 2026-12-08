@@ -1,0 +1,18 @@
+/* ảnh 2 khung luân phiên như flipbook → thấy được chuyển động */
+.flip { position: relative; margin: 0; aspect-ratio: 3 / 2; background: #fff; border-radius: var(--radius); overflow: hidden; }
+.flip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.flip img + img { animation: flip 2.4s steps(1) infinite; }
+@keyframes flip { 0% { opacity: 0 } 50% { opacity: 1 } }
+.flip figcaption { position: absolute; right: 8px; bottom: 6px; font-size: 11px; color: #666; }
+@media (prefers-reduced-motion: reduce) {
+  .flip { aspect-ratio: 3 / 1; display: grid; grid-template-columns: 1fr 1fr; }
+  .flip img { position: static; }
+}
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: start; }
+.steps li::before { content: counter(s); font-family: var(--head); font-weight: 700; font-size: 22px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); }
+.note { border-radius: var(--radius); padding: 16px; display: grid; gap: 8px; }
+.note h3 { display: flex; align-items: center; gap: 8px; }
+.note ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.note.good { background: color-mix(in srgb, var(--g-shoulders) 12%, var(--bg)); }
+.note.warn { background: color-mix(in srgb, var(--g-chest) 10%, var(--bg)); }
