@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "test:emulator": "firebase emulators:exec --only auth,firestore --project demo-gymmate 'vitest run -c vitest.emulator.config.ts'"
+    "test:emulator": "firebase emulators:exec --only auth,firestore --project demo-gymmate 'vitest run -c vitest.emulator.config.ts'",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes --project gymmate-b62e9"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",
