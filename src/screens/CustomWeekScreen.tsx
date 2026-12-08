@@ -25,7 +25,9 @@ export default function CustomWeekScreen() {
       <Back to="/">Lịch tuần</Back>
       <header className="stack" style={{ gap: 6 }}>
         <h1>Chỉnh lịch của tôi</h1>
-        <p className="muted small">Bật ngày muốn tập, bấm vào ngày để chọn nhóm cơ và bài. Đang có {count} buổi/tuần.</p>
+        <p className="muted small">
+          {count === 0 ? "Bước 1: bật những ngày bạn đi tập. Bước 2: bấm vào từng ngày để chọn nhóm cơ và bài." : `Đang có ${count} buổi/tuần. Bấm vào ngày để chọn nhóm cơ và bài.`}
+        </p>
       </header>
 
       <ol className="week">
