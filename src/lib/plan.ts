@@ -3,18 +3,18 @@ import { regionGroup } from "../data/muscles";
 import type { Choices, Equip, Exercise, Focus, GroupId, RegionId } from "../data/types";
 
 /** Một ô trong buổi tập: vùng cơ + điều kiện theo phần ưu tiên. */
-interface Slot {
+export interface Slot {
   r: RegionId;
   /** chỉ có khi focus là một trong số này */
   only?: Focus[];
   /** bỏ đi khi focus là một trong số này */
   skip?: Focus[];
 }
-interface DayTpl {
+export interface DayTpl {
   name: string;
   slots: Slot[];
 }
-interface Template {
+export interface Template {
   id: string;
   name: string;
   why: string;

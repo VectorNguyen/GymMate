@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ChevronRight, Share2, Play } from "lucide-react";
+import { ChevronRight, Share2, Play, SlidersHorizontal, RotateCcw } from "lucide-react";
 import { group } from "../data/muscles";
 import { decode } from "../lib/plan";
+import { decodeWeek, fromPlan } from "../lib/custom";
 import type { Choices } from "../data/types";
 import { useApp } from "../state";
 import { Dialog, Plate, Seg } from "../ui/bits";
@@ -13,7 +14,7 @@ import "./plan.css";
 export const todayIndex = () => (new Date().getDay() + 6) % 7;
 
 export default function PlanScreen() {
-  const { plan, choices, setPlan, shareUrl, toast } = useApp();
+  const { plan, choices, setPlan, custom, setCustom, setChoices, shareUrl, toast } = useApp();
   const ui = useUiState(["shared", "link-error", "confirm"] as const);
   const loc = useLocation();
   const nav = useNavigate();
@@ -29,13 +30,22 @@ export default function PlanScreen() {
   useEffect(() => {
     const q = new URLSearchParams(loc.search);
     if (!q.has("d")) return;
+    const w = q.get("w");
+    q.delete("w");
     const got = decode(q.toString());
-    if (got) {
+    const week = w ? decodeWeek(w) : null;
+    if (got && (!w || week)) {
       setPlan(got.choices, got.swaps);
+      setCustom(week);
       toast("Đã mở lịch được chia sẻ");
     } else toast("Link không đúng, đang hiện lịch mặc định", "warn");
     nav("/", { replace: true });
-  }, [loc.search, nav, setPlan, toast]);
+  }, [loc.search, nav, setPlan, setCustom, toast]);
+
+  function startCustom() {
+    setCustom(fromPlan(plan));
+    nav("/chinh-lich");
+  }
 
   const set = <K extends keyof Choices>(k: K, v: Choices[K]) => setPlan({ ...choices, [k]: v }, {});
   const tIdx = todayIndex();
@@ -57,6 +67,19 @@ export default function PlanScreen() {
         <h1>Tuần này tập gì?</h1>
       </header>
 
+      {custom ? (
+      <section className="card stack" aria-label="Lịch tự chỉnh">
+        <p style={{ fontWeight: 600 }}>Bạn đang dùng lịch tự chỉnh.</p>
+        <Q label="Mục tiêu? (đổi số set × rep)">
+          <Seg label="Mục tiêu" value={choices.goal} onChange={(v) => setChoices({ ...choices, goal: v })}
+            options={[{ v: "muscle", l: "Tăng cơ" }, { v: "tone", l: "Săn chắc · giảm mỡ" }]} />
+        </Q>
+        <Link to="/chinh-lich" className="btn block"><SlidersHorizontal size={18} /> Chỉnh lịch</Link>
+        <button type="button" className="btn ghost block" onClick={() => { setCustom(null); toast("Đã dùng lại lịch gợi ý"); }}>
+          <RotateCcw size={18} /> Dùng lại lịch gợi ý
+        </button>
+      </section>
+      ) : (
       <section className="card stack" aria-label="Chọn lịch">
         <Q label="Một tuần đi tập được mấy buổi?">
           <Seg label="Số buổi" value={choices.days} onChange={(v) => set("days", v)}
@@ -74,7 +97,12 @@ export default function PlanScreen() {
           <Seg label="Dụng cụ" value={choices.equip} onChange={(v) => set("equip", v)}
             options={[{ v: "gym", l: "Phòng gym" }, { v: "dumbbell", l: "Tạ đơn" }, { v: "body", l: "Ở nhà" }]} />
         </Q>
+        <button type="button" className="btn ghost block" onClick={startCustom}>
+          <SlidersHorizontal size={18} /> Tự chỉnh lịch này
+        </button>
+        <p className="muted tiny" style={{ textAlign: "center", marginTop: -4 }}>Tự chọn ngày tập, nhóm cơ và bài — vẫn có gợi ý sẵn.</p>
       </section>
+      )}
 
       <section className="stack" aria-label="Lịch tuần">
         <div className="stack" style={{ gap: 4 }}>

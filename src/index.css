@@ -123,6 +123,7 @@ input.num-in { text-align: center; font-size: 18px; font-variant-numeric: tabula
 .sheet { background: var(--bg); border-radius: 20px 20px 0 0; max-height: 88vh; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 14px; max-width: 720px; width: 100%; margin: 0 auto; animation: rise .2s ease; }
 .dialog { background: var(--bg); border-radius: 18px; padding: 20px; display: grid; gap: 14px; width: min(100%, 380px); }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.icon-btn:disabled { opacity: .35; cursor: default; }
 .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface); display: grid; place-items: center; flex: none; }
 @keyframes fade { from { opacity: 0 } }
 @keyframes rise { from { transform: translateY(30px) } }

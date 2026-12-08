@@ -11,6 +11,8 @@ import LeaderboardScreen from "./screens/LeaderboardScreen";
 import JournalScreen from "./screens/JournalScreen";
 import NicknameScreen from "./screens/NicknameScreen";
 import GalleryScreen from "./screens/GalleryScreen";
+import CustomWeekScreen from "./screens/CustomWeekScreen";
+import CustomDayScreen from "./screens/CustomDayScreen";
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -41,6 +43,8 @@ export default function App() {
           <Route path="/xep-hang" element={<LeaderboardScreen />} />
           <Route path="/nhat-ky" element={<JournalScreen />} />
           <Route path="/biet-danh" element={<NicknameScreen />} />
+          <Route path="/chinh-lich" element={<CustomWeekScreen />} />
+          <Route path="/chinh-lich/:i" element={<CustomDayScreen />} />
           <Route path="/ui" element={<GalleryScreen />} />
           <Route path="*" element={<PlanScreen />} />
         </Routes>

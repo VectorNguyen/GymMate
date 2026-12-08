@@ -7,6 +7,7 @@ const ITEMS: [string, string, string][] = [
   ["Lịch", "Mở link chia sẻ (toast)", "/?s=shared"],
   ["Lịch", "Link lỗi (toast)", "/?s=link-error"],
   ["Lịch", "Hỏi thay lịch", "/?s=confirm"],
+  ["Lịch", "Tự chỉnh lịch (bấm “Tự chỉnh lịch này” ở trang Lịch trước)", "/"],
   ["Ngày", "Chi tiết ngày", "/ngay/0"],
   ["Ngày", "Sheet đổi bài", "/ngay/0?s=swap"],
   ["Bài tập", "Chi tiết bài (Lat Pulldown)", "/bai/lat-pulldown"],

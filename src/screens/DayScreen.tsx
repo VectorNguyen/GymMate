@@ -9,7 +9,7 @@ import { useUiState } from "../preview/fixtures";
 
 export default function DayScreen() {
   const { i } = useParams();
-  const { plan, choices, swaps, setPlan, toast } = useApp();
+  const { plan, choices, swaps, setPlan, custom, setCustom, toast } = useApp();
   const ui = useUiState(["swap"] as const);
   const day = plan.days[Number(i)];
   const [swapFor, setSwapFor] = useState<PlanItem | null>(() => (ui === "swap" ? day?.items[0] ?? null : null));
@@ -17,6 +17,16 @@ export default function DayScreen() {
 
   const ids = day.items.map((it) => it.ex.id);
   const doSwap = (key: string, exId: string | null) => {
+    if (custom && exId) {
+      const week = [...custom];
+      const d = week[day.index]!;
+      const from = swapFor!.ex.id;
+      week[day.index] = { ...d, ex: d.ex.map((x) => (x === from ? exId : x)) };
+      setCustom(week);
+      setSwapFor(null);
+      toast("Đã đổi bài");
+      return;
+    }
     const next = { ...swaps };
     if (exId) next[key] = exId; else delete next[key];
     setPlan(choices, next);
@@ -75,7 +85,7 @@ export default function DayScreen() {
               <ChevronRight size={18} className="muted" />
             </button>
           ))}
-          {swaps[swapFor.key] && (
+          {!custom && swaps[swapFor.key] && (
             <button type="button" className="btn ghost" onClick={() => doSwap(swapFor.key, null)}>Trả về bài gợi ý ban đầu</button>
           )}
           <button type="button" className="btn" onClick={() => setSwapFor(null)}>Đóng</button>
