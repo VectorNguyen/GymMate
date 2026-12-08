@@ -1,6 +1,6 @@
 # Spec — GymMate
 
-Phiên bản 1.0 (Phase 1 — chờ duyệt) · 2026-12-08 · Chủ dự án: Vector
+Phiên bản 1.1 (Phase 1 — đã duyệt, bổ sung giao diện bảng xếp hạng) · 2026-12-08 · Chủ dự án: Vector
 
 > Bản nháp v0 trên `main` chỉ là tham khảo bố cục và dữ liệu bài tập. Spec này thay thế mọi mô tả trong v0.
 
@@ -40,6 +40,7 @@ Thêm động lực tập: ghi tạ và xem mức tạ cao nhất của mọi ng
 | 14 | Sửa / xoá | Sửa, xoá từng set bất kỳ lúc nào (bảng tự cập nhật); **xoá tài khoản** xoá toàn bộ dữ liệu |
 | 15 | Nội dung bài tập & kiến thức | **Trong code** (nội dung thật do Vector duyệt, không phải mock data) |
 | 16 | Khoảng thời gian bảng | Hai tab: **Mọi thời điểm** và **Tháng này** (reset đầu tháng, giờ Việt Nam) |
+| 18 | Giao diện bảng | **Top 5**: bục vinh danh cho hạng 1–2–3 (hạng 1 to nhất ở giữa), hạng 4–5 là dòng bên dưới; chọn bài bằng thanh chọn ở trên; người tạ cao hơn đẩy người thấp hơn xuống (có hiệu ứng đổi chỗ) |
 | 17 | Câu hỏi lịch gợi ý | **4 câu**: số buổi/tuần (2–6), ưu tiên (cân đối / thân trên / mông–đùi), mục tiêu (tăng cơ / săn chắc–giảm mỡ), tập ở đâu (phòng gym / tạ đơn / ở nhà) |
 
 ## 4. Phạm vi
@@ -74,6 +75,7 @@ Thêm động lực tập: ghi tạ và xem mức tạ cao nhất của mọi ng
   Ưu tiên thêm/bớt ô bài theo nhóm. Tăng cơ: 3–4 × 8–12, nghỉ 90s; săn chắc: 3 × 12–15, nghỉ 60s + cardio cuối buổi. Bài nhiều khớp xếp trước.
 - **PR của một người cho một bài** = set có kg lớn nhất; hoà kg thì lấy set nhiều rep hơn; vẫn hoà thì lấy ngày sớm hơn.
 - **Xếp hạng**: kg giảm dần → rep giảm dần → ngày đạt sớm hơn đứng trên. Mỗi người tối đa một dòng mỗi bài.
+- **Hiển thị**: chỉ hiện top 5 mỗi bài. Thành viên đăng nhập mà ngoài top 5 thì có thêm một dòng "Hạng của bạn: #12 — 45kg × 8" ở cuối (đề xuất của Claude). Khi có kết quả mới làm đổi hạng, các dòng trượt sang vị trí mới (tắt khi người dùng chọn giảm chuyển động).
 - **Tháng này**: chỉ tính set có ngày tập trong tháng hiện tại (giờ Asia/Ho_Chi_Minh).
 - **Sửa/xoá set** → PR và bảng tính lại ngay.
 - **Tắt hiện trên bảng** → mọi dòng của người đó biến mất khỏi bảng (dữ liệu vẫn giữ).
@@ -127,7 +129,8 @@ Thêm động lực tập: ghi tạ và xem mức tạ cao nhất của mọi ng
 | AC-15 | Mở lại một bài đã tập → thấy kg × rep lần trước và gợi ý tăng tạ / thêm rep |
 | AC-16 | Nhật ký: xem lịch sử theo ngày, sửa và xoá được từng set |
 | AC-17 | Set nặng nhất của 6 bài tự lên bảng; sửa/xoá set → bảng tính lại |
-| AC-18 | Bảng xếp hạng: chọn bài, tab Mọi thời điểm / Tháng này; xếp kg → rep → ngày; mỗi người một dòng mỗi bài |
+| AC-18 | Bảng xếp hạng: chọn bài, tab Mọi thời điểm / Tháng này; xếp kg → rep → ngày; mỗi người một dòng mỗi bài; chỉ hiện top 5 — hạng 1–3 trên bục vinh danh (hạng 1 lớn nhất), hạng 4–5 dạng dòng |
+| AC-26 | Thành viên ngoài top 5 thấy thêm dòng "Hạng của bạn"; kết quả mới vượt người khác → thứ tự cập nhật và người bị vượt tụt xuống |
 | AC-19 | Tắt "Hiện tôi trên bảng" → biến mất khỏi mọi bảng; bật lại → hiện lại |
 | AC-20 | Khách xem được bảng xếp hạng mà không cần đăng nhập |
 | AC-21 | Không người dùng nào đọc hoặc sửa được set của người khác (kiểm tra bằng test phía máy chủ) |
