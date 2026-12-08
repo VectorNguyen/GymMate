@@ -1,15 +1,18 @@
 import { useEffect } from "react";
 import { HashRouter, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { BookOpen, CalendarDays, Dumbbell, PersonStanding, NotebookPen } from "lucide-react";
+import { CalendarDays, Dumbbell, NotebookPen, Trophy } from "lucide-react";
 import { AppState } from "./state";
 import PlanScreen from "./screens/PlanScreen";
 import DayScreen from "./screens/DayScreen";
 import ExerciseScreen from "./screens/ExerciseScreen";
 import LibraryScreen from "./screens/LibraryScreen";
 import WorkoutScreen from "./screens/WorkoutScreen";
-import BodyScreen from "./screens/BodyScreen";
-import LearnScreen from "./screens/LearnScreen";
-import MeScreen from "./screens/MeScreen";
+import LeaderboardScreen from "./screens/LeaderboardScreen";
+import JournalScreen from "./screens/JournalScreen";
+import NicknameScreen from "./screens/NicknameScreen";
+import GalleryScreen from "./screens/GalleryScreen";
+import CustomWeekScreen from "./screens/CustomWeekScreen";
+import CustomDayScreen from "./screens/CustomDayScreen";
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -22,9 +25,8 @@ function ScrollTop() {
 const TABS = [
   { to: "/", label: "Lịch", icon: CalendarDays, end: true },
   { to: "/bai-tap", label: "Bài tập", icon: Dumbbell },
-  { to: "/co-the", label: "Cơ thể", icon: PersonStanding },
-  { to: "/kien-thuc", label: "Kiến thức", icon: BookOpen },
-  { to: "/toi", label: "Nhật ký", icon: NotebookPen },
+  { to: "/xep-hang", label: "Xếp hạng", icon: Trophy },
+  { to: "/nhat-ky", label: "Nhật ký", icon: NotebookPen },
 ];
 
 export default function App() {
@@ -38,9 +40,12 @@ export default function App() {
           <Route path="/tap/:i" element={<WorkoutScreen />} />
           <Route path="/bai/:id" element={<ExerciseScreen />} />
           <Route path="/bai-tap" element={<LibraryScreen />} />
-          <Route path="/co-the" element={<BodyScreen />} />
-          <Route path="/kien-thuc" element={<LearnScreen />} />
-          <Route path="/toi" element={<MeScreen />} />
+          <Route path="/xep-hang" element={<LeaderboardScreen />} />
+          <Route path="/nhat-ky" element={<JournalScreen />} />
+          <Route path="/biet-danh" element={<NicknameScreen />} />
+          <Route path="/chinh-lich" element={<CustomWeekScreen />} />
+          <Route path="/chinh-lich/:i" element={<CustomDayScreen />} />
+          <Route path="/ui" element={<GalleryScreen />} />
           <Route path="*" element={<PlanScreen />} />
         </Routes>
         <nav className="tabbar" aria-label="Chuyển trang">

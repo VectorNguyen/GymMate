@@ -40,6 +40,7 @@ Thêm động lực tập: ghi tạ và xem mức tạ cao nhất của mọi ng
 | 14 | Sửa / xoá | Sửa, xoá từng set bất kỳ lúc nào (bảng tự cập nhật); **xoá tài khoản** xoá toàn bộ dữ liệu |
 | 15 | Nội dung bài tập & kiến thức | **Trong code** (nội dung thật do Vector duyệt, không phải mock data) |
 | 16 | Khoảng thời gian bảng | Hai tab: **Mọi thời điểm** và **Tháng này** (reset đầu tháng, giờ Việt Nam) |
+| 19 | Tự chỉnh lịch | Nút "Tự chỉnh lịch này": chép lịch gợi ý thành lịch của tôi; bật/tắt từng ngày, chọn nhóm cơ → gợi ý bài, tự thêm/bớt/đổi thứ tự bài (tối đa 12 bài/buổi), đặt tên buổi; "Dùng lại lịch gợi ý" để quay về. Lịch tự chỉnh đi theo link chia sẻ và lưu vào tài khoản như lịch gợi ý |
 | 18 | Giao diện bảng | **Top 5**: bục vinh danh cho hạng 1–2–3 (hạng 1 to nhất ở giữa), hạng 4–5 là dòng bên dưới; chọn bài bằng thanh chọn ở trên; người tạ cao hơn đẩy người thấp hơn xuống (có hiệu ứng đổi chỗ) |
 | 17 | Câu hỏi lịch gợi ý | **4 câu**: số buổi/tuần (2–6), ưu tiên (cân đối / thân trên / mông–đùi), mục tiêu (tăng cơ / săn chắc–giảm mỡ), tập ở đâu (phòng gym / tạ đơn / ở nhà) |
 
@@ -131,6 +132,7 @@ Thêm động lực tập: ghi tạ và xem mức tạ cao nhất của mọi ng
 | AC-16 | Nhật ký: xem lịch sử theo ngày, sửa và xoá được từng set |
 | AC-17 | Set nặng nhất của 6 bài tự lên bảng; sửa/xoá set → bảng tính lại |
 | AC-18 | Bảng xếp hạng: chọn bài, tab Mọi thời điểm / Tháng này; xếp theo kg (bằng kg → ai đạt trước), không hiện rep; mỗi người một dòng mỗi bài; chỉ hiện top 5 — hạng 1–3 trên bục vinh danh (hạng 1 lớn nhất), hạng 4–5 dạng dòng |
+| AC-27 | Tự chỉnh lịch: bật/tắt ngày, chọn nhóm cơ → thêm bài gợi ý đúng nhóm và hợp dụng cụ, thêm/bớt/đổi thứ tự bài; link chia sẻ mở ra đúng lịch tự chỉnh |
 | AC-26 | Thành viên ngoài top 5 thấy thêm dòng "Hạng của bạn"; kết quả mới vượt người khác → thứ tự cập nhật và người bị vượt tụt xuống |
 | AC-19 | Tắt "Hiện tôi trên bảng" → biến mất khỏi mọi bảng; bật lại → hiện lại |
 | AC-20 | Khách xem được bảng xếp hạng mà không cần đăng nhập |
