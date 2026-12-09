@@ -110,6 +110,8 @@ The project follows a **spec-driven workflow**: decide first, design second, cod
 | **7. Verify** | Mapped every acceptance criterion to the automated test that proves it, added security-rule tests on the Firebase emulator, and wrote a manual checklist for real phones. | [`docs/verification.md`](docs/verification.md) |
 | **8. Ship** | Every push to `main` runs the checks and deploys to GitHub Pages automatically. | Live site |
 
+> I later turned this way of working into a reusable template for building apps with AI: [spec-first-template](https://github.com/VectorNguyen/spec-first-template).
+
 ---
 
 ## 🧠 How it works
